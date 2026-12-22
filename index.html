@@ -4,99 +4,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مفاجأة لك ❤️</title>
+<title>مفاجأة خاصة لك ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;display:flex;
- align-items:center;justify-content:center;
- padding:20px;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#16002b,#7200a8,#fa2786);
- color:white;
+* {
+  box-sizing: border-box;
 }
-.card{
- width:100%;max-width:410px;padding:32px 24px;
- text-align:center;border:1px solid #ffffff40;
- border-radius:25px;background:#170b25eF;
- box-shadow:0 20px 60px #0007;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#16002b,#7200a8,#fa2786);
+  color: white;
 }
-.logo{
- font-size:35px;font-weight:bold;
- background:linear-gradient(45deg,#ffd36b,#ff3d91,#a95bff);
- background-clip:text;color:transparent;
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid #ffffff40;
+  border-radius: 25px;
+  background: #170b25ed;
+  box-shadow: 0 20px 60px #0007;
+  backdrop-filter: blur(15px);
 }
-h2{margin:15px 0 8px}
-p{color:#d9c9e6;line-height:1.7;font-size:14px}
-input{
- width:100%;padding:15px;margin:8px 0;
- border:1px solid #ffffff35;border-radius:12px;
- background:#ffffff12;color:white;font-size:15px;
- outline:none;
+
+.logo {
+  font-size: 36px;
+  font-weight: bold;
+  background: linear-gradient(45deg,#ffd36b,#ff3d91,#a95bff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
-input::placeholder{color:#c6b5d1}
-input:focus{border-color:#ff4eaa}
-button{
- width:100%;padding:15px;margin-top:15px;
- border:0;border-radius:12px;
- background:linear-gradient(90deg,#8a36ed,#ff288c);
- color:white;font-size:17px;font-weight:bold;
- cursor:pointer;
+
+h2 {
+  margin: 18px 0 8px;
 }
-button:hover{opacity:.85}
-#success{display:none;animation:show .7s ease}
-@keyframes show{
- from{opacity:0;transform:scale(.8)}
- to{opacity:1;transform:scale(1)}
+
+p {
+  color: #d9c9e6;
+  line-height: 1.8;
+  font-size: 14px;
 }
-.number{font-size:48px;color:#ff75bd;font-weight:bold}
-.heart{font-size:55px}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  border: 1px solid #ffffff35;
+  border-radius: 12px;
+  background: #ffffff12;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input::placeholder {
+  color: #c6b5d1;
+}
+
+input:focus {
+  border-color: #ff4eaa;
+  box-shadow: 0 0 10px #ff4eaa55;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#8a36ed,#ff288c);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  opacity: .85;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#success {
+  display: none;
+  animation: show .7s ease;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.number {
+  font-size: 48px;
+  color: #ff75bd;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.heart {
+  font-size: 55px;
+}
+
+.small {
+  font-size: 11px;
+  margin-top: 20px;
+}
 </style>
 </head>
+
 <body>
+
 <div class="card">
 
-<div id="register">
- <div class="logo">Instagram ✨</div>
- <h2>مفاجأة خاصة لك ❤️</h2>
- <p>سجل بياناتك التجريبية واكتشف المفاجأة!</p>
+  <!-- صفحة التسجيل -->
+  <div id="register">
 
- <form id="form">
-  <input required placeholder="اسم المستخدم Instagram">
-  <input required type="email" placeholder="البريد الإلكتروني">
-  <input required type="tel" placeholder="رقم الهاتف">
-  <input required type="password" minlength="8"
-  placeholder="كلمة مرور تجريبية للموقع">
+    <div class="logo">Instagram ✨</div>
 
-  <button type="submit">اكتشف مفاجأتك 🎁</button>
- </form>
+    <h2>مفاجأة خاصة لك ❤️</h2>
 
- <p>هذه صفحة مفاجأة شخصية وليست تابعة لإنستغرام.</p>
-</div>
+    <p>
+      شارك في التجربة واكتشف المفاجأة!
+    </p>
 
-<div id="success">
- <div class="heart">❤️</div>
- <h2>مبروك يا أسطورة!</h2>
- <div class="number">7,000</div>
- <h2>متابع جديد في الطريق! 🔥</h2>
- <p>شكراً لأنك شاركت في مفاجأتي 😂</p>
- <p>انتظر 10 دقائق... عندي لك رسالة حب ثانية ❤️</p>
- <button onclick="location.reload()">العودة</button>
- <p style="font-size:11px">
- مفاجأة ومقلب من صاحب الموقع، وليس هناك متابعون حقيقيون.
- </p>
-</div>
+    <form id="form">
+
+      <input
+        id="username"
+        type="text"
+        placeholder="اسم المستخدم"
+        required
+      >
+
+      <input
+        id="email"
+        type="email"
+        placeholder="البريد الإلكتروني"
+        required
+      >
+
+      <input
+        id="phone"
+        type="tel"
+        placeholder="رقم الهاتف"
+        required
+      >
+
+      <button type="submit">
+        اكتشف مفاجأتك 🎁
+      </button>
+
+    </form>
+
+    <p class="small">
+      صفحة تجريبية شخصية وليست تابعة لإنستغرام.
+      لا تدخل كلمات مرور حساباتك.
+    </p>
+
+  </div>
+
+  <!-- صفحة المفاجأة -->
+  <div id="success">
+
+    <div class="heart">❤️</div>
+
+    <h2>مبروك يا أسطورة!</h2>
+
+    <div class="number">7,000</div>
+
+    <h2>متابع جديد في الطريق! 🔥</h2>
+
+    <p>
+      شكراً لأنك شاركت في مفاجأتي 😂❤️
+    </p>
+
+    <p>
+      انتظر 10 دقائق... عندي لك رسالة حب ثانية!
+    </p>
+
+    <p class="small">
+      هذه مفاجأة ومقلب من صاحب الموقع،
+      وليست خدمة زيادة متابعين حقيقية.
+    </p>
+
+    <button onclick="location.reload()">
+      العودة
+    </button>
+
+  </div>
 
 </div>
 
 <script>
-document.getElementById("form").addEventListener("submit",function(e){
- e.preventDefault();
- if(!this.reportValidity())return;
 
- document.getElementById("register").style.display="none";
- document.getElementById("success").style.display="block";
+// ضع رابط Google Apps Script المنشور هنا
+const GOOGLE_SCRIPT_URL = "ضع_رابط_جوجل_هنا";
+
+const form = document.getElementById("form");
+
+form.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  const button = form.querySelector("button");
+
+  button.disabled = true;
+  button.textContent = "جارٍ التسجيل...";
+
+  const data = new URLSearchParams({
+    username: document.getElementById("username").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim()
+  });
+
+  try {
+
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    });
+
+    document.getElementById("register").style.display = "none";
+    document.getElementById("success").style.display = "block";
+
+  } catch (error) {
+
+    button.disabled = false;
+    button.textContent = "حاول مرة أخرى";
+
+    alert("حدث خطأ أثناء التسجيل. حاول مجدداً.");
+
+  }
+
 });
+
 </script>
+
 </body>
 </html>
-
