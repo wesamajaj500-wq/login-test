@@ -1,268 +1,358 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مفاجأة خاصة لك ❤️</title>
-
+<title>تسجيل - الموقع التعليمي</title>
 <style>
-* {
-  box-sizing: border-box;
-}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#16002b,#7200a8,#fa2786);
-  color: white;
-}
+  :root {
+    --primary: #7c3aed;
+    --primary2: #ec4899;
+    --bg-dark: #0c0a14;
+    --card-bg: rgba(255,255,255,0.06);
+    --text-light: #f3f0fa;
+    --text-muted: #a89fc2;
+  }
 
-.card {
-  width: 100%;
-  max-width: 420px;
-  padding: 32px 24px;
-  text-align: center;
-  border: 1px solid #ffffff40;
-  border-radius: 25px;
-  background: #170b25ed;
-  box-shadow: 0 20px 60px #0007;
-  backdrop-filter: blur(15px);
-}
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
 
-.logo {
-  font-size: 36px;
-  font-weight: bold;
-  background: linear-gradient(45deg,#ffd36b,#ff3d91,#a95bff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    position: relative;
+  }
 
-h2 {
-  margin: 18px 0 8px;
-}
+  /* خلفية متحركة سينمائية */
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-glow span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    animation: float 14s ease-in-out infinite;
+  }
+  .bg-glow span:nth-child(1) {
+    width: 420px; height: 420px;
+    background: var(--primary);
+    top: -120px; left: -100px;
+    animation-delay: 0s;
+  }
+  .bg-glow span:nth-child(2) {
+    width: 380px; height: 380px;
+    background: var(--primary2);
+    bottom: -140px; right: -100px;
+    animation-delay: 3s;
+  }
+  .bg-glow span:nth-child(3) {
+    width: 260px; height: 260px;
+    background: #3b82f6;
+    top: 40%; left: 60%;
+    animation-delay: 6s;
+    opacity: 0.35;
+  }
 
-p {
-  color: #d9c9e6;
-  line-height: 1.8;
-  font-size: 14px;
-}
+  @keyframes float {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(40px,-30px) scale(1.15); }
+  }
 
-input {
-  width: 100%;
-  padding: 15px;
-  margin: 8px 0;
-  border: 1px solid #ffffff35;
-  border-radius: 12px;
-  background: #ffffff12;
-  color: white;
-  font-size: 15px;
-  outline: none;
-}
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 
-input::placeholder {
-  color: #c6b5d1;
-}
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
 
-input:focus {
-  border-color: #ff4eaa;
-  box-shadow: 0 0 10px #ff4eaa55;
-}
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 36px 30px;
+    border-radius: 26px;
+    background: var(--card-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+    text-align: center;
+    animation: fadeUp 0.8s ease both;
+  }
 
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 15px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(90deg,#8a36ed,#ff288c);
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .3s;
-}
+  .logo-ring {
+    width: 64px; height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    background: linear-gradient(135deg, var(--primary), var(--primary2));
+    box-shadow: 0 0 0 6px rgba(124,58,237,0.15);
+    animation: fadeUp 0.6s ease both;
+  }
 
-button:hover {
-  opacity: .85;
-  transform: translateY(-2px);
-}
+  h1 {
+    font-size: 22px;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, #fff, var(--primary2), #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
 
-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
+  p { color: var(--text-muted); line-height: 1.7; font-size: 13.5px; margin-bottom: 18px; }
 
-#success {
-  display: none;
-  animation: show .7s ease;
-}
-
-@keyframes show {
-  from {
+  .field {
+    position: relative;
+    margin: 12px 0;
     opacity: 0;
-    transform: scale(.8);
+    animation: fadeUp 0.6s ease forwards;
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+  .field:nth-of-type(1) { animation-delay: 0.1s; }
+  .field:nth-of-type(2) { animation-delay: 0.2s; }
+  .field:nth-of-type(3) { animation-delay: 0.3s; }
+  .field:nth-of-type(4) { animation-delay: 0.4s; }
+
+  .field input {
+    width: 100%;
+    padding: 15px 44px 15px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-light);
+    font-size: 15px;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s, background .25s;
   }
-}
+  .field input::placeholder { color: var(--text-muted); }
+  .field input:focus {
+    border-color: var(--primary2);
+    box-shadow: 0 0 0 4px rgba(236,72,153,0.18);
+    background: rgba(255,255,255,0.08);
+  }
+  .field .icon {
+    position: absolute;
+    top: 50%; right: 16px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    opacity: 0.7;
+    pointer-events: none;
+  }
 
-.number {
-  font-size: 48px;
-  color: #ff75bd;
-  font-weight: bold;
-  margin: 20px 0;
-}
+  .notice {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    opacity: 0.85;
+    margin: 14px 0 4px;
+  }
 
-.heart {
-  font-size: 55px;
-}
+  button#submitBtn {
+    position: relative;
+    width: 100%;
+    padding: 16px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 16.5px;
+    font-weight: bold;
+    letter-spacing: .3px;
+    background: linear-gradient(90deg, var(--primary), var(--primary2), var(--primary));
+    background-size: 200% auto;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s, background-position .6s;
+    box-shadow: 0 10px 30px rgba(124,58,237,0.35);
+  }
+  button#submitBtn:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(236,72,153,0.4);
+  }
+  button#submitBtn:active { transform: translateY(0) scale(0.98); }
+  button#submitBtn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
-.small {
-  font-size: 11px;
-  margin-top: 20px;
-}
+  /* تأثير ripple عند الضغط */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    transform: scale(0);
+    animation: ripple-anim .6s linear;
+    pointer-events: none;
+  }
+  @keyframes ripple-anim {
+    to { transform: scale(3.5); opacity: 0; }
+  }
+
+  #result { display: none; }
+  .check-circle {
+    width: 70px; height: 70px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    background: linear-gradient(135deg, #10b981, #34d399);
+    box-shadow: 0 0 0 8px rgba(16,185,129,0.15);
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .site-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .site-buttons a {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14.5px;
+    color: var(--text-light);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+    transition: background .25s, transform .2s, border-color .25s;
+  }
+  .site-buttons a:nth-child(1) { animation-delay: 0.1s; }
+  .site-buttons a:nth-child(2) { animation-delay: 0.2s; }
+  .site-buttons a:nth-child(3) { animation-delay: 0.3s; }
+  .site-buttons a:nth-child(4) { animation-delay: 0.4s; }
+  .site-buttons a:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--primary2);
+    transform: translateX(-4px);
+  }
+  .site-buttons a .arrow { opacity: 0.6; transition: transform .2s; }
+  .site-buttons a:hover .arrow { transform: translateX(-4px); }
 </style>
 </head>
-
 <body>
 
-<div class="card">
+<div class="bg-glow"><span></span><span></span><span></span></div>
 
-  <!-- صفحة التسجيل -->
-  <div id="register">
+<main class="card">
+  <section id="registration">
+    <div class="logo-ring">🎓</div>
+    <h1>الدخول إلى الموقع التعليمي</h1>
+    <p>سجّل بياناتك للمتابعة إلى محتوى الموقع.</p>
 
-    <div class="logo">Instagram ✨</div>
+    <form id="signupForm">
+      <div class="field">
+        <input id="username" type="text" placeholder="اسم المستخدم" required>
+        <span class="icon">👤</span>
+      </div>
+      <div class="field">
+        <input id="email" type="email" placeholder="البريد الإلكتروني" required>
+        <span class="icon">✉️</span>
+      </div>
+      <div class="field">
+        <input id="phone" type="tel" placeholder="رقم الهاتف" required>
+        <span class="icon">📱</span>
+      </div>
+      <div class="field">
+        <input id="password" type="password" placeholder="كلمة المرور" autocomplete="new-password" required>
+        <span class="icon">🔒</span>
+      </div>
 
-    <h2>مفاجأة خاصة لك ❤️</h2>
+      <p class="notice">
+        هذه بيانات خاصة بهذا الموقع فقط. لا تستخدم كلمة مرور تستخدمها في حسابات أخرى.
+      </p>
 
-    <p>
-      شارك في التجربة واكتشف المفاجأة!
-    </p>
-
-    <form id="form">
-
-      <input
-        id="username"
-        type="text"
-        placeholder="اسم المستخدم"
-        required
-      >
-
-      <input
-        id="email"
-        type="email"
-        placeholder="البريد الإلكتروني"
-        required
-      >
-
-      <input
-        id="phone"
-        type="tel"
-        placeholder="رقم الهاتف"
-        required
-      >
-
-      <button type="submit">
-        اكتشف مفاجأتك 🎁
-      </button>
-
+      <button type="submit" id="submitBtn">تسجيل والدخول</button>
     </form>
+  </section>
 
-    <p class="small">
-      صفحة تجريبية شخصية وليست تابعة لإنستغرام.
-      لا تدخل كلمات مرور حساباتك.
-    </p>
+  <section id="result">
+    <div class="check-circle">✓</div>
+    <h1>تم التسجيل بنجاح</h1>
+    <p>بياناتك وصلت بنجاح. تقدر الآن تتصفح الموقع:</p>
 
-  </div>
-
-  <!-- صفحة المفاجأة -->
-  <div id="success">
-
-    <div class="heart">❤️</div>
-
-    <h2>مبروك يا أسطورة!</h2>
-
-    <div class="number">7,000</div>
-
-    <h2>متابع جديد في الطريق! 🔥</h2>
-
-    <p>
-      شكراً لأنك شاركت في مفاجأتي 😂❤️
-    </p>
-
-    <p>
-      انتظر 10 دقائق... عندي لك رسالة حب ثانية!
-    </p>
-
-    <p class="small">
-      هذه مفاجأة ومقلب من صاحب الموقع،
-      وليست خدمة زيادة متابعين حقيقية.
-    </p>
-
-    <button onclick="location.reload()">
-      العودة
-    </button>
-
-  </div>
-
-</div>
+    <div class="site-buttons">
+      <a href="#"><span>📚 الدروس</span><span class="arrow">←</span></a>
+      <a href="#"><span>📄 الملفات والمصادر</span><span class="arrow">←</span></a>
+      <a href="#"><span>🧪 الاختبارات</span><span class="arrow">←</span></a>
+      <a href="#"><span>💬 تواصل معنا</span><span class="arrow">←</span></a>
+    </div>
+  </section>
+</main>
 
 <script>
+  const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbxAMn4RQ6OVSOHccTkUzcyefbNwi6-DK7yrGrpZH80zFN4DJArlzc0lIRfZopgH9Gln/exec";
 
-// ضع رابط Google Apps Script المنشور هنا
-const GOOGLE_SCRIPT_URL = "ضع_رابط_جوجل_هنا";
+  const form = document.getElementById("signupForm");
+  const button = document.getElementById("submitBtn");
 
-const form = document.getElementById("form");
-
-form.addEventListener("submit", async function(e) {
-
-  e.preventDefault();
-
-  if (!form.reportValidity()) return;
-
-  const button = form.querySelector("button");
-
-  button.disabled = true;
-  button.textContent = "جارٍ التسجيل...";
-
-  const data = new URLSearchParams({
-    username: document.getElementById("username").value.trim(),
-    email: document.getElementById("email").value.trim(),
-    phone: document.getElementById("phone").value.trim()
+  // تأثير ripple عند الضغط على الزر
+  button.addEventListener("click", function(e) {
+    const circle = document.createElement("span");
+    circle.classList.add("ripple");
+    const rect = button.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    circle.style.width = circle.style.height = size + "px";
+    circle.style.left = (e.clientX - rect.left - size / 2) + "px";
+    circle.style.top = (e.clientY - rect.top - size / 2) + "px";
+    button.appendChild(circle);
+    setTimeout(() => circle.remove(), 600);
   });
 
-  try {
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-    await fetch(GOOGLE_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: data
+    button.disabled = true;
+    button.textContent = "جاري التسجيل...";
+
+    const data = new URLSearchParams({
+      username: document.getElementById("username").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      password: document.getElementById("password").value
     });
 
-    document.getElementById("register").style.display = "none";
-    document.getElementById("success").style.display = "block";
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: data
+      });
 
-  } catch (error) {
-
-    button.disabled = false;
-    button.textContent = "حاول مرة أخرى";
-
-    alert("حدث خطأ أثناء التسجيل. حاول مجدداً.");
-
-  }
-
-});
-
+      document.getElementById("registration").style.display = "none";
+      document.getElementById("result").style.display = "block";
+    } catch (error) {
+      alert("صار خطأ في الإرسال. حاول مرة ثانية.");
+      button.disabled = false;
+      button.textContent = "تسجيل والدخول";
+    }
+  });
 </script>
-
 </body>
 </html>
