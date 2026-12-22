@@ -1,1 +1,102 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة لك ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ padding:20px;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#16002b,#7200a8,#fa2786);
+ color:white;
+}
+.card{
+ width:100%;max-width:410px;padding:32px 24px;
+ text-align:center;border:1px solid #ffffff40;
+ border-radius:25px;background:#170b25eF;
+ box-shadow:0 20px 60px #0007;
+}
+.logo{
+ font-size:35px;font-weight:bold;
+ background:linear-gradient(45deg,#ffd36b,#ff3d91,#a95bff);
+ background-clip:text;color:transparent;
+}
+h2{margin:15px 0 8px}
+p{color:#d9c9e6;line-height:1.7;font-size:14px}
+input{
+ width:100%;padding:15px;margin:8px 0;
+ border:1px solid #ffffff35;border-radius:12px;
+ background:#ffffff12;color:white;font-size:15px;
+ outline:none;
+}
+input::placeholder{color:#c6b5d1}
+input:focus{border-color:#ff4eaa}
+button{
+ width:100%;padding:15px;margin-top:15px;
+ border:0;border-radius:12px;
+ background:linear-gradient(90deg,#8a36ed,#ff288c);
+ color:white;font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+button:hover{opacity:.85}
+#success{display:none;animation:show .7s ease}
+@keyframes show{
+ from{opacity:0;transform:scale(.8)}
+ to{opacity:1;transform:scale(1)}
+}
+.number{font-size:48px;color:#ff75bd;font-weight:bold}
+.heart{font-size:55px}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div id="register">
+ <div class="logo">Instagram ✨</div>
+ <h2>مفاجأة خاصة لك ❤️</h2>
+ <p>سجل بياناتك التجريبية واكتشف المفاجأة!</p>
+
+ <form id="form">
+  <input required placeholder="اسم المستخدم Instagram">
+  <input required type="email" placeholder="البريد الإلكتروني">
+  <input required type="tel" placeholder="رقم الهاتف">
+  <input required type="password" minlength="8"
+  placeholder="كلمة مرور تجريبية للموقع">
+
+  <button type="submit">اكتشف مفاجأتك 🎁</button>
+ </form>
+
+ <p>هذه صفحة مفاجأة شخصية وليست تابعة لإنستغرام.</p>
+</div>
+
+<div id="success">
+ <div class="heart">❤️</div>
+ <h2>مبروك يا أسطورة!</h2>
+ <div class="number">7,000</div>
+ <h2>متابع جديد في الطريق! 🔥</h2>
+ <p>شكراً لأنك شاركت في مفاجأتي 😂</p>
+ <p>انتظر 10 دقائق... عندي لك رسالة حب ثانية ❤️</p>
+ <button onclick="location.reload()">العودة</button>
+ <p style="font-size:11px">
+ مفاجأة ومقلب من صاحب الموقع، وليس هناك متابعون حقيقيون.
+ </p>
+</div>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!this.reportValidity())return;
+
+ document.getElementById("register").style.display="none";
+ document.getElementById("success").style.display="block";
+});
+</script>
+</body>
+</html>
+
